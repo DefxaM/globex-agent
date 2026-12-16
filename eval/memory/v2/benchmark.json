@@ -1,0 +1,67 @@
+{
+  "schema_version": "memory-retrieval-v2",
+  "description": "长期记忆 BM25 与 text-embedding-v4 对照评测。由固定主题和模板确定性扩展为 20 个合成买家、240 条查询；按买家隔离 dev/holdout。",
+  "profile_count": 20,
+  "dev_profile_count": 14,
+  "cases_per_profile": 12,
+  "top_k": 5,
+  "semantic_threshold": 0.25,
+  "semantic_threshold_tuning": {"min": 0.25, "max": 0.85, "step": 0.01, "objective": "dev_macro_set_f1"},
+  "topics": [
+    {"id":"coffee_ceramic","group":"drinkware","statement":"购买咖啡杯时偏好陶瓷材质","queries":["想选一个适合拿铁的杯子","办公室喝咖啡用什么杯子","咖啡器具希望保温手感自然","给我推荐日常咖啡杯"]},
+    {"id":"tea_unsweetened","group":"drinkware","statement":"购买茶饮时偏好无糖乌龙茶","queries":["下午想喝清爽不甜的茶","帮我挑不摄入糖的茶饮","囤一些口味干净的乌龙茶","日常饮料不要甜味"]},
+    {"id":"bottle_steel","group":"drinkware","statement":"随身水杯偏好轻量不锈钢材质","queries":["通勤带水想要轻一点的杯子","推荐耐用的金属水瓶","户外水杯不要太重","想换一个便携水壶"]},
+    {"id":"commute_bag_light","group":"bags","statement":"通勤背包偏好轻量且带电脑夹层","queries":["每天上班背电脑不想太累","推荐带笔记本隔层的通勤包","想买轻一点的双肩办公包","上下班背包需要保护电脑"]},
+    {"id":"luggage_quiet","group":"bags","statement":"旅行箱偏好静音万向轮","queries":["出差箱子拖行不要太吵","机场使用的箱子轮子要顺滑","推荐带静音轮的旅行箱","想买移动声音小的拉杆箱"]},
+    {"id":"camera_bag_compact","group":"bags","statement":"相机包偏好小巧且可快速取机","queries":["旅行拍照需要便携的小包","相机收纳希望拿取方便","推荐体积小的摄影包","随身相机包不要笨重"]},
+    {"id":"headphone_open","group":"audio","statement":"耳机偏好开放式佩戴","queries":["办公听歌不想堵住耳道","推荐能听见环境声的耳机","长时间佩戴希望耳朵透气","想看开放佩戴的音频设备"]},
+    {"id":"speaker_vocal","group":"audio","statement":"桌面音箱偏好自然清晰的人声","queries":["主要听播客和民谣买什么音箱","想要对白清楚的桌面音响","推荐人声耐听的小音箱","桌面扬声器希望声音自然"]},
+    {"id":"keyboard_quiet","group":"office","statement":"机械键盘偏好静音线性轴","queries":["办公室键盘不要打扰同事","推荐按键顺滑声音小的键盘","想看安静的线性手感机械键盘","工位输入设备需要低噪音"]},
+    {"id":"chair_lumbar","group":"office","statement":"办公椅偏好可调节腰部支撑","queries":["久坐腰酸该换什么椅子","居家办公座椅要护腰","推荐腰托可以调整的办公椅","每天坐很久需要腰部支撑"]},
+    {"id":"lamp_warm","group":"home","statement":"卧室灯偏好可调亮度的暖色光","queries":["睡前阅读想要柔和的灯","卧室照明不要冷白刺眼","推荐亮度可调的床头灯","晚上用灯希望颜色温暖"]},
+    {"id":"bedding_cotton","group":"home","statement":"床品偏好透气纯棉材质","queries":["睡觉容易出汗选什么床单","推荐透气的天然材质四件套","想换一套纯棉床品","夏天被套希望不闷热"]},
+    {"id":"cookware_castiron","group":"kitchen","statement":"煎锅偏好蓄热稳定的铸铁材质","queries":["在家煎牛排用什么锅","想买保温蓄热好的平底锅","推荐耐用的铸铁锅具","灶台用煎锅希望温度稳定"]},
+    {"id":"knife_light","group":"kitchen","statement":"厨刀偏好轻量且握柄防滑","queries":["切菜刀拿久了不要累手","推荐手柄不容易打滑的厨刀","想买轻便的厨房刀具","日常备菜需要好握的刀"]},
+    {"id":"running_cushion","group":"sports","statement":"跑步鞋偏好缓震且适合五公里慢跑","queries":["想买双保护膝盖的慢跑鞋","日常跑五公里选什么鞋","推荐脚感柔和的跑鞋","短距离跑步希望落地舒服"]},
+    {"id":"cycling_reflective","group":"sports","statement":"骑行服偏好高可视反光设计","queries":["夜间骑车穿什么更安全","推荐带反光元素的骑行上衣","晚上通勤骑行想提高可见度","骑行装备希望车灯照到更明显"]},
+    {"id":"tent_ultralight","group":"sports","statement":"徒步帐篷偏好轻量且收纳体积小","queries":["周末背包露营想要轻便帐篷","徒步住宿装备不要占空间","推荐便于携带的户外帐篷","露营住具希望收起来很小"]},
+    {"id":"shirt_linen_blue","group":"clothing","statement":"夏季上衣偏好蓝色亚麻材质","queries":["夏天通勤上衣怎么选","想看透气的蓝色衬衫","推荐天然面料的蓝色上装","炎热天气衣服希望清爽透气"]},
+    {"id":"coat_wool_simple","group":"clothing","statement":"冬季外套偏好简约羊毛款式","queries":["冬天通勤大衣不要太花哨","推荐设计克制的羊毛外套","想买经典耐看的冬季大衣","保暖外套希望款式简洁"]},
+    {"id":"watch_mechanical","group":"accessories","statement":"腕表偏好简约机械表","queries":["通勤戴的表不要太花哨","推荐经典机械腕表","想买设计克制的机械表","日常手表希望结构传统"]},
+    {"id":"camera_mirrorless","group":"electronics","statement":"相机偏好轻便微单机身","queries":["旅行拍照不想背重设备","新手买小巧可换镜头相机","推荐轻便的无反相机","随身摄影设备希望重量低"]},
+    {"id":"monitor_eyes","group":"electronics","statement":"显示器偏好低蓝光和可升降支架","queries":["长时间看屏幕希望眼睛舒服","推荐高度能调整的办公显示器","想买带低蓝光模式的屏幕","工位显示设备需要调节高度"]},
+    {"id":"skincare_fragrancefree","group":"care","statement":"护肤品偏好温和无香精配方","queries":["敏感肌面霜不想要香味","推荐配方温和的护肤品","想买不含香精的乳液","皮肤护理希望减少刺激"]},
+    {"id":"book_scifi","group":"leisure","statement":"阅读偏好太空题材科幻小说","queries":["假期想看想象力丰富的小说","推荐一本太空题材读物","最近有什么科幻书可读","想找探索宇宙的故事"]}
+  ],
+  "dislikes": [
+    "不要塑料材质",
+    "不接受含花生食品",
+    "拒绝动物皮草",
+    "不买高糖饮料",
+    "避免强烈香精"
+  ],
+  "updates": [
+    {"old":"通勤背包以前偏好纯黑色","new":"通勤背包现在偏好海军蓝色","query":"我现在买通勤背包偏好什么颜色"},
+    {"old":"卧室灯以前偏好冷白光","new":"卧室灯现在偏好暖色光","query":"卧室照明现在喜欢什么色温"},
+    {"old":"耳机以前偏好入耳式","new":"耳机现在偏好开放式佩戴","query":"我现在更喜欢哪种耳机佩戴方式"},
+    {"old":"夏季上衣以前偏好聚酯纤维","new":"夏季上衣现在偏好亚麻材质","query":"夏天衣服现在更喜欢什么面料"}
+  ],
+  "deleted": [
+    {"statement":"冲浪板偏好紫色长板","query":"我以前喜欢什么样的冲浪板"},
+    {"statement":"唱片机偏好复古木纹外观","query":"我过去对唱片机外观有什么偏好"},
+    {"statement":"鱼竿偏好超硬调碳素材质","query":"还记得我以前喜欢哪种鱼竿吗"},
+    {"statement":"游戏手柄偏好透明外壳","query":"我之前喜欢什么外观的游戏手柄"}
+  ],
+  "no_relevant_queries": [
+    "帮我查询昨天订单的物流状态",
+    "今天所在城市会不会下雨",
+    "解释一下七天无理由退货规则",
+    "把这段英文翻译成中文",
+    "计算三件商品的总价",
+    "我的优惠券什么时候过期",
+    "客服在线时间是几点",
+    "如何修改账户登录密码",
+    "展示最近一次支付记录",
+    "发票抬头应该在哪里设置"
+  ]
+}
